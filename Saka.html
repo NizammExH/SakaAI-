@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saka AI - SakayanagiARS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="saka.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+    
+    <!-- Custom Confirm Dialog -->
+    <div class="confirm-dialog" id="confirmDialog">
+        <div class="confirm-content">
+            <h3 class="confirm-title" id="confirmTitle">Konfirmasi</h3>
+            <p class="confirm-message" id="confirmMessage">Apakah Anda yakin?</p>
+            <div class="confirm-buttons">
+                <button class="confirm-btn confirm-cancel" id="confirmCancel">Batal</button>
+                <button class="confirm-btn confirm-ok" id="confirmOk">Ya</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio Element untuk Music -->
+    <audio id="bgMusic" loop>
+        <source src="ARS.MP3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <div class="container">
+        <!-- Background Image untuk semua screen -->
+        <div class="background-image"></div>
+        
+        <!-- Background khusus untuk login/register -->
+        <div class="auth-background" id="authBackground"></div>
+        
+        <!-- Login Screen -->
+        <div class="auth-screen" id="loginScreen">
+            <div class="logo-container">
+                <div class="logo">
+                    <h1>Saka AI</h1>
+                    <p>Artificial Intelligence Assistant</p>
+                </div>
+            </div>
+            
+            <div class="auth-form">
+                <!-- Gambar di atas teks login -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <img src="SAKA.JPG" alt="Saka AI" class="logo-image">
+                </div>
+                
+                <h2 class="auth-title">Login ke Saka AI</h2>
+                <div class="input-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Masukkan username">
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password">
+                </div>
+                <button class="auth-button" id="loginButton">
+                    <span id="loginButtonText">Start</span>
+                    <span id="loginLoading" class="loading" style="display: none;"></span>
+                </button>
+                <div class="auth-switch">
+                    <span>Belum punya akun?</span>
+                    <a href="#" id="goToRegister">Registrasi</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Register Screen -->
+        <div class="auth-screen" id="registerScreen" style="display: none;">
+            <div class="logo-container">
+                <div class="logo">
+                    <h1>Saka AI</h1>
+                    <p>Buat Akun Baru</p>
+                </div>
+            </div>
+            
+            <div class="auth-form">
+                <!-- Gambar di atas teks registrasi -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <img src="SAKA.JPG" alt="Saka AI" class="logo-image">
+                </div>
+                
+                <h2 class="auth-title">Registrasi Akun</h2>
+                <div class="input-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" placeholder="Buat username">
+                </div>
+                <div class="input-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Buat password">
+                </div>
+                <div class="input-group">
+                    <label for="registerConfirmPassword">Konfirmasi Password</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Konfirmasi password">
+                </div>
+                <button class="auth-button" id="registerButton">
+                    <span id="registerButtonText">Daftar & Start</span>
+                    <span id="registerLoading" class="loading" style="display: none;"></span>
+                </button>
+                <div class="auth-switch">
+                    <span>Sudah punya akun?</span>
+                    <a href="#" id="goToLogin">Login</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Screen -->
+        <div class="chat-screen" id="chatScreen">
+            <div class="chat-header">
+                <h2><i class="fas fa-robot"></i> Saka AI</h2>
+                <div class="user-profile-section">
+                    <div class="user-info">
+                        <span id="currentUser">User</span>
+                    </div>
+                    <div class="profile-pic" id="profileButton">
+                        <img src="SAKA.JPG" alt="Profile Picture" id="profileImg">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="limitWarning" class="limit-warning" style="display: none;">
+                ⚠️ Limit chat Anda tersisa: <span id="remainingLimit">0</span> pesan
+            </div>
+            
+            <div class="chat-container" id="chatContainer">
+                <!-- Pesan akan muncul di sini -->
+                <div class="message ai-message">
+                    <div class="message-header">
+                        <img src="NAGI.JPG" alt="Saka AI" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                        <span>Saka AI</span>
+                    </div>
+                    <div class="message-content">
+                        Halo! Saya Saka AI, asisten AI Anda. Saya siap membantu Anda dengan berbagai pertanyaan dan tugas. Silakan tanyakan apa saja!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <div class="chat-input-container">
+                <textarea class="chat-input" id="messageInput" placeholder="Ketik pesan Anda di sini..."></textarea>
+                <button class="send-button" id="sendButton">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <div class="footer">
+                © 2025 Saka AI By SakayanagiARS
+            </div>
+        </div>
+        
+        <!-- Profile Screen -->
+        <div class="profile-screen" id="profileScreen">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-pic-large">
+                        <img src="SAKA.JPG" alt="Profile Picture" id="profileImgLarge">
+                    </div>
+                    <h2 id="profileUsername">Username</h2>
+                    <div id="profileRoleBadge" class="role-badge role-member">Member</div>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="info-row">
+                        <span class="info-label">Username:</span>
+                        <span class="info-value" id="infoUsername">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Password:</span>
+                        <span class="info-value" id="infoPassword">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Join Date:</span>
+                        <span class="info-value" id="infoJoinDate">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">User ID:</span>
+                        <span class="info-value" id="infoUserId">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Limit Chat:</span>
+                        <span class="info-value" id="infoLimit">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Role:</span>
+                        <span class="info-value" id="infoRole">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Token:</span>
+                        <span class="info-value" id="infoToken">-</span>
+                    </div>
+                </div>
+                
+                <div class="profile-buttons">
+                    <button class="back-button" id="backToChatButton">Kembali ke Chat</button>
+                    <button class="contact-button" id="contactButton">Contact Owner</button>
+                    <button class="info-button" id="infoButton">Saka AI Information</button>
+                    <button class="profile-logout-button" id="profileLogoutButton">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Screen -->
+        <div class="contact-screen" id="contactScreen">
+            <div class="contact-card">
+                <div class="contact-header">
+                    <div class="contact-image-container">
+                        <img src="SAKA.JPG" alt="Saka AI" class="contact-image">
+                    </div>
+                    <h2>Contact Owner</h2>
+                    <p>Hubungi kami melalui media sosial berikut</p>
+                </div>
+                
+                <div class="contact-list">
+                    <!-- WhatsApp -->
+                    <div class="contact-category">
+                        <div class="category-title">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon whatsapp-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Sakayanagi Owner</div>
+                                <a href="https://wa.me/6283851546002" class="contact-link" target="_blank">6283851546002</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon whatsapp-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Dewaa PT</div>
+                                <a href="https://wa.me/6285184110915" class="contact-link" target="_blank">6285184110915</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Telegram -->
+                    <div class="contact-category">
+                        <div class="category-title">
+                            <i class="fab fa-telegram"></i>
+                            <span>Telegram</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon telegram-icon">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Sakayanagi</div>
+                                <a href="https://t.me/SakayanagiARS" class="contact-link" target="_blank">t.me/SakayanagiARS</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon telegram-icon">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Dewaa</div>
+                                <a href="https://t.me/TidakDiketahui" class="contact-link" target="_blank">t.me/TidakDiketahui</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- TikTok -->
+                    <div class="contact-category">
+                        <div class="category-title">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon tiktok-icon">
+                                <i class="fab fa-tiktok"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Sakayanagi</div>
+                                <a href="https://www.tiktok.com/@kiraiisakayanagii" class="contact-link" target="_blank">@kiraiisakayanagii</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon tiktok-icon">
+                                <i class="fab fa-tiktok"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Dewaa</div>
+                                <a href="https://www.tiktok.com/@kiraiinizamm" class="contact-link" target="_blank">@kiraiinizamm</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- GitHub -->
+                    <div class="contact-category">
+                        <div class="category-title">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon github-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Sakayanagi</div>
+                                <span class="contact-link">NizammExH</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon github-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="contact-details">
+                                <div class="contact-name">Dewaa</div>
+                                <span class="contact-link">Tidak Diketahui</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-buttons">
+                    <button class="back-to-chat-button" id="backToChatFromContactButton">Balik Ke Chat</button>
+                    <button class="back-to-profile-button" id="backToProfileButton">Balik Ke Profil</button>
+                    <button class="back-to-info-button" id="backToInfoFromContactButton">Saka AI Info</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Info Screen -->
+        <div class="info-screen" id="infoScreen">
+            <div class="info-card">
+                <div class="info-header">
+                    <div class="info-image-container">
+                        <img src="SAKA.JPG" alt="Saka AI" class="info-image">
+                    </div>
+                    <h2>Saka AI Information</h2>
+                    <p>Informasi tentang AI ini</p>
+                </div>
+                
+                <div class="info-content">
+                    <div class="info-item">
+                        <div class="info-label-large">
+                            <i class="fas fa-robot"></i>
+                            <span>Nama AI</span>
+                        </div>
+                        <div class="info-value-large">Saka AI</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label-large">
+                            <i class="fas fa-code-branch"></i>
+                            <span>Version AI</span>
+                        </div>
+                        <div class="info-value-large">1.0</div>
+                    </div>
+                    
+                    <div class="dev-message">
+                        <div class="dev-message-title">
+                            <i class="fas fa-comment-alt"></i>
+                            <span>Pesan Dari Dev SakayanagiARS</span>
+                        </div>
+                        <div class="dev-message-content">
+                            Saka AI Ini Masih Dalam Tahap Uji Coba Dan Tahap Pengembangan. Jika Ada Salah Atau Apa Mohon Di Maklumin. Dan Juga Saya Selaku Dev Dari Saka AI Berucap Terimakasih Yang Sudah Menggunakan AI Ini. Karena Saya Juga Masih Belajar Bahasa Pemrograman. Dan Juga Saya Selaku Dev Saka AI Jika Ada Apa Mohon Ke Halaman Contact Agar Saya Bisa Mendengarkan Keluh Kesah Anda.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-buttons">
+                    <button class="back-to-chat-button" id="backToChatFromInfoButton">Balik Ke Chat</button>
+                    <button class="back-to-profile-button" id="backToProfileFromInfoButton">Balik Ke Profil</button>
+                    <button class="back-to-info-button" id="backToContactFromInfoButton">Balik Ke Contact</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="saka.js"></script>
+</body>
+</html> 
